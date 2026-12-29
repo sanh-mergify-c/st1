@@ -3,9 +3,3 @@ queue_rules:
     merge_method: merge
     queue_conditions:
       - check-success = ci
-
-commands_restrictions:
-  queue:
-    conditions:
-      - sender-permission >= write
-      - base ~= ^feat-
