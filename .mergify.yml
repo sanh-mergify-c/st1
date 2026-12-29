@@ -4,9 +4,9 @@ queue_rules:
     queue_conditions:
       - check-success = ci
 pull_request_rules:
-  - name: approve docs into main
+  - name: merge docs into main
     conditions:
       - base = main
       - -files ~= ^(?!docs/)
     actions:
-      review: {type: APPROVE, message: docs change into main}
+      merge: {method: merge}
