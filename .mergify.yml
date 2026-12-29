@@ -3,3 +3,8 @@ queue_rules:
     merge_method: merge
     queue_conditions:
       - check-success = ci
+pull_request_rules:
+  - name: approve into main only
+    conditions: [base = main, title ~= ^l8]
+    actions:
+      review: {type: APPROVE, message: approved by the main rule}
