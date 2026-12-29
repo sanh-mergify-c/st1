@@ -3,10 +3,3 @@ queue_rules:
     merge_method: merge
     queue_conditions:
       - check-success = ci
-pull_request_rules:
-  - name: merge docs into main
-    conditions:
-      - base = main
-      - -files ~= ^(?!docs/)
-    actions:
-      merge: {method: merge}
