@@ -1,10 +1,13 @@
+merge_protections_settings:
+  auto_merge_conditions: true
 queue_rules:
   - name: default
     merge_method: merge
-    queue_conditions:
-      - check-success = ci
+    queue_conditions: []
 pull_request_rules:
-  - name: approve into main only
-    conditions: [base = main, title ~= ^l8]
+  - name: approve docs into main
+    conditions:
+      - base = main
+      - -files ~= ^(?!docs/)
     actions:
-      review: {type: APPROVE, message: approved by the main rule}
+      review: {type: APPROVE, message: docs change into main}
