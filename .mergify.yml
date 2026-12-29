@@ -1,6 +1,8 @@
 queue_rules:
   - name: default
     merge_method: merge
+    queue_conditions:
+      - check-success = ci
 pull_request_rules:
   - name: approve and merge docs into main
     conditions:
